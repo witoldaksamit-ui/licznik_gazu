@@ -137,6 +137,16 @@ img.meter { max-width:100%; height:auto; border-radius:12px; display:block; marg
       <div class="info" id="pcInfo"></div>
       <div class="alert" id="pcAlert" hidden></div>
     </div>
+    <div class="dehum" id="trv_sypialnia">
+      <div class="top"><span class="lbl">Głowica – Sypialnia</span><span class="state" id="trvState_sypialnia">–</span></div>
+      <div class="vals">
+        <div><div class="v" id="trvTemp_sypialnia" style="color:var(--sypialnia)">–</div><div class="k">przy głowicy</div></div>
+        <div><div class="v" id="trvSet_sypialnia">–</div><div class="k">nastawa</div></div>
+        <div><div class="v" id="trvOpen_sypialnia">–</div><div class="k">otwarcie zaworu</div></div>
+      </div>
+      <div class="info" id="trvInfo_sypialnia"></div>
+      <div class="alert" id="trvAlert_sypialnia" hidden></div>
+    </div>
     <div class="chips">
       <button class="chip" data-h="24">Ostatnie 24h</button>
       <button class="chip" data-h="12">Ostatnie 12h</button>
@@ -205,13 +215,13 @@ img.meter { max-width:100%; height:auto; border-radius:12px; display:block; marg
 
   <section class="view" id="v-gaz">
     <h2>Licznik gazu</h2>
-    <div class="tiles"><div class="tile wide"><div class="lbl">Bieżący odczyt</div><div class="val">317.588 m³</div><div class="when">2026-12-06 20:56:32</div></div></div>
-    <div class="sub">Ostatnia aktualizacja: 2026-12-06 20:56:32</div>
+    <div class="tiles"><div class="tile wide"><div class="lbl">Bieżący odczyt</div><div class="val">317.588 m³</div><div class="when">2026-12-06 20:58:24</div></div></div>
+    <div class="sub">Ostatnia aktualizacja: 2026-12-06 20:58:24</div>
     <div class="ok">✓ Ostatni odczyt się udał.</div>
     <div class="usage"><span class="sub">Zużycie gazu w ostatnich 24 h</span><b>7.500 m³</b></div>
     <div class="photo">
       <h3>Aktualne zdjęcie z gazomierza</h3>
-      <img class="meter" src="img_tmp/alg.jpg?t=1796586993" alt="Zdjęcie licznika">
+      <img class="meter" src="img_tmp/alg.jpg?t=1796587104" alt="Zdjęcie licznika">
     </div>
     <div class="chartcard">
       <h3>Zmiana stanu licznika – ostatnie 24h (m³)</h3>
@@ -243,8 +253,8 @@ function gasChart(id, labels, data, color, zero, unit) {
                 y: { beginAtZero: zero, ticks: { color: tick, callback: v => Number(v.toFixed(3)) + unit }, grid: { color: grid } } } }
   });
 }
-gasChart('gasStateChart', ["21:02", "21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27", "19:40", "19:57", "20:26", "20:56"], [310.088, 310.088, 310.088, 310.088, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.823, 311.251, 311.625, 311.998, 312.397, 312.914, 313.29, 313.607, 313.607, 313.963, 313.963, 313.963, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 314.479, 314.934, 315.406, 316.138, 316.684, 317.13, 317.48, 317.48, 317.576, 317.58, 317.588], css('--level'), false, '');
-gasChart('gasDiffChart', ["21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27", "19:40", "19:57", "20:26", "20:56"], [0.0, 0.0, 0.0, 0.035, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.428, 0.374, 0.373, 0.399, 0.517, 0.376, 0.317, 0.0, 0.356, 0.0, 0.0, 0.021, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.495, 0.455, 0.472, 0.732, 0.546, 0.446, 0.35, 0.0, 0.096, 0.004, 0.008], css('--flow'), true, ' m³');
+gasChart('gasStateChart', ["21:02", "21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27", "19:40", "19:57", "20:26", "20:56", "20:58"], [310.088, 310.088, 310.088, 310.088, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.823, 311.251, 311.625, 311.998, 312.397, 312.914, 313.29, 313.607, 313.607, 313.963, 313.963, 313.963, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 314.479, 314.934, 315.406, 316.138, 316.684, 317.13, 317.48, 317.48, 317.576, 317.58, 317.588, 317.588], css('--level'), false, '');
+gasChart('gasDiffChart', ["21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27", "19:40", "19:57", "20:26", "20:56", "20:58"], [0.0, 0.0, 0.0, 0.035, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.428, 0.374, 0.373, 0.399, 0.517, 0.376, 0.317, 0.0, 0.356, 0.0, 0.0, 0.021, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.495, 0.455, 0.472, 0.732, 0.546, 0.446, 0.35, 0.0, 0.096, 0.004, 0.008, 0.0], css('--flow'), true, ' m³');
 
 // ---------- POMIESZCZENIA (pliki temperatures_<nazwa>.txt z repo velvethome.github.io) ----------
 // Linia pliku: <czas ISO>,<temperatura>,<wilgotność>. Dane pobiera przeglądarka, więc są zawsze aktualne.
@@ -402,6 +412,7 @@ function redraw() {
   });
   chHum.data.datasets[ROOMS.length].data = smoothSeries(DEHUM.rows.filter(p => p.t >= from), 'hum');
   if (window.piecReady) redrawPiec(from, now);   // wykres pieca powstaje niżej w skrypcie
+  if (window.trvReady) redrawTrv(from);          // nastawy głowic na wykresach pomieszczeń
   chHum.options.scales.x.min = from; chHum.options.scales.x.max = now;
   chHum.update();
 }
@@ -539,6 +550,55 @@ fetch(DATA_BASE + DEHUM.file + '?ts=' + Date.now(), { cache: 'no-store' })
   .then(txt => { DEHUM.rows = parseDehum(txt); })
   .catch(() => { DEHUM.error = true; })
   .finally(() => { updateDehum(); redraw(); });
+
+// ---------- GŁOWICE TERMOSTATYCZNE ----------
+// glowica_<pokój>.txt: <czas>,<temp.>,<nastawa>,<grzeje 1/0>,<otwarcie %>,<słaba bateria 1/0>,<włączona 1/0>,<harmonogram 1/0>
+const TRVS = [{ room: 'sypialnia', file: 'glowica_sypialnia.txt', rows: [] }];
+function parseTrv(text) {
+  return text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const p = l.split(',');
+    return { t: Date.parse(p[0]), temp: +p[1], set: +p[2], heating: p[3] === '1', open: p[4] === '' ? null : +p[4],
+             batLow: p[5] === '1', on: p[6] !== '0', schedule: p[7] === '1' };
+  }).filter(r => !isNaN(r.t) && !isNaN(r.temp)).sort((a, b) => a.t - b.t);
+}
+TRVS.forEach(v => {   // nastawa głowicy jako przerywana linia na wykresie pomieszczenia
+  const room = ROOMS.find(r => r.id === v.room);
+  v.roomObj = room;
+  room.chart.data.datasets.push({ label: 'Nastawa głowicy', data: [], ...lineStyle(css('--gold')), borderWidth: 2,
+                                  borderDash: [6, 4], stepped: true, cubicInterpolationMode: 'default', tension: 0 });
+  const lg = document.createElement('div');
+  lg.className = 'legend';
+  lg.innerHTML = `<span><i style="background:${room.color}"></i>Temperatura</span>` +
+                 `<span><i style="background:${css('--gold')}"></i>Nastawa głowicy</span>`;
+  document.getElementById('ch_' + room.id).closest('.chartcard').querySelector('.chart').after(lg);
+});
+function redrawTrv(from) {
+  TRVS.forEach(v => {
+    v.roomObj.chart.data.datasets[1].data = v.rows.filter(p => p.t >= from && p.on).map(p => ({ x: p.t, y: p.set, raw: p.set }));
+    v.roomObj.chart.update();
+  });
+}
+function updateTrv(v) {
+  const $ = id => document.getElementById(id + '_' + v.room), last = v.rows[v.rows.length - 1];
+  if (!last) { $('trvState').textContent = 'brak danych'; $('trvState').style.color = 'rgba(247,233,215,.6)'; return; }
+  const state = !last.on ? ['Wyłączona', 'rgba(247,233,215,.6)'] : last.heating ? ['Grzeje', 'var(--level)']
+              : ['Nie grzeje', 'rgba(247,233,215,.75)'];
+  $('trvState').textContent = state[0]; $('trvState').style.color = state[1];
+  $('trvTemp').textContent = last.temp.toFixed(1) + '°';
+  $('trvSet').textContent = last.on ? last.set.toFixed(1) + '°' : '–';
+  $('trvOpen').textContent = last.open === null ? '–' : last.open + '%';
+  const stale = Date.now() - last.t > STALE_MS;
+  $('trvInfo').textContent = [last.schedule ? 'harmonogram' : 'ręcznie', last.batLow ? 'bateria słaba' : 'bateria OK',
+    hhmm(last.t) + (stale ? ' · nieaktualne' : '')].join(' · ');
+  $('trvInfo').classList.toggle('stale', stale);
+  $('trvAlert').hidden = !last.batLow; $('trvAlert').textContent = last.batLow ? 'Słaba bateria głowicy – wymień baterie' : '';
+}
+window.trvReady = true;
+TRVS.forEach(v => fetch(DATA_BASE + v.file + '?ts=' + Date.now(), { cache: 'no-store' })
+  .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
+  .then(txt => { v.rows = parseTrv(txt); })
+  .catch(() => {})
+  .finally(() => { updateTrv(v); redraw(); }));
 
 // ---------- PRANIE ----------
 // pralka.txt:   <czas>,<odpowiada 1/0>,<stan>,<faza>,<program>,<temp.>,<obroty>,<min do końca>,<błąd>,<zdalne 1/0>
