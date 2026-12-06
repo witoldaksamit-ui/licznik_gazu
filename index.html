@@ -78,7 +78,8 @@ h2 { margin:0; font-size:24px; font-weight:700; color:var(--cream); text-align:c
 .dehum .alert { margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(255,138,128,.15); color:var(--err); font-size:13px; font-weight:700; text-align:center; }
 .cycles { margin-top:10px; display:grid; gap:6px; font-size:14px; }
 .cycles div { display:flex; justify-content:space-between; gap:8px; }
-.cycles span { opacity:.75; }
+.cycles b { white-space:nowrap; }
+.cycles span { opacity:.75; text-align:right; }
 .cycles .empty { opacity:.7; font-size:13px; justify-content:center; }
 .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 16px; margin-top:8px; font-size:12px; color:rgba(58,58,58,.8); }
 .legend i { display:inline-block; width:12px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
@@ -176,31 +177,41 @@ img.meter { max-width:100%; height:auto; border-radius:12px; display:block; marg
 
   <section class="view" id="v-pranie">
     <h2>Pranie</h2>
-    <div class="dehum" id="pralka">
+    <div class="dehum">
       <div class="top"><span class="lbl">Pralka</span><span class="state" id="wmState">–</span></div>
       <div class="vals">
         <div><div class="v" id="wmLeft" style="color:var(--gold)">–</div><div class="k" id="wmLeftK">do końca</div></div>
-        <div><div class="v" id="wmTemp">–</div><div class="k">temperatura</div></div>
-        <div><div class="v" id="wmSpin">–</div><div class="k">wirowanie</div></div>
+        <div><div class="v" id="wmV2">–</div><div class="k">temperatura</div></div>
+        <div><div class="v" id="wmV3">–</div><div class="k">wirowanie</div></div>
       </div>
       <div class="info" id="wmInfo"></div>
       <div class="alert" id="wmAlert" hidden></div>
     </div>
     <div class="dehum">
-      <div class="top"><span class="lbl">Prania w ostatnich 24 h</span></div>
-      <div class="cycles" id="wmCycles"></div>
+      <div class="top"><span class="lbl">Suszarka</span><span class="state" id="tdState">–</span></div>
+      <div class="vals">
+        <div><div class="v" id="tdLeft" style="color:var(--gold)">–</div><div class="k" id="tdLeftK">do końca</div></div>
+        <div><div class="v" id="tdV2">–</div><div class="k">wysuszenie</div></div>
+        <div><div class="v" id="tdV3">–</div><div class="k">program</div></div>
+      </div>
+      <div class="info" id="tdInfo"></div>
+      <div class="alert" id="tdAlert" hidden></div>
+    </div>
+    <div class="dehum">
+      <div class="top"><span class="lbl">Ostatnie 24 h</span></div>
+      <div class="cycles" id="laundryCycles"></div>
     </div>
   </section>
 
   <section class="view" id="v-gaz">
     <h2>Licznik gazu</h2>
-    <div class="tiles"><div class="tile wide"><div class="lbl">Bieżący odczyt</div><div class="val">317.480 m³</div><div class="when">2026-12-06 19:27:15</div></div></div>
-    <div class="sub">Ostatnia aktualizacja: 2026-12-06 19:27:15</div>
+    <div class="tiles"><div class="tile wide"><div class="lbl">Bieżący odczyt</div><div class="val">317.480 m³</div><div class="when">2026-12-06 19:40:00</div></div></div>
+    <div class="sub">Ostatnia aktualizacja: 2026-12-06 19:40:00</div>
     <div class="ok">✓ Ostatni odczyt się udał.</div>
-    <div class="usage"><span class="sub">Zużycie gazu w ostatnich 24 h</span><b>7.803 m³</b></div>
+    <div class="usage"><span class="sub">Zużycie gazu w ostatnich 24 h</span><b>7.611 m³</b></div>
     <div class="photo">
       <h3>Aktualne zdjęcie z gazomierza</h3>
-      <img class="meter" src="img_tmp/alg.jpg?t=1796581636" alt="Zdjęcie licznika">
+      <img class="meter" src="img_tmp/alg.jpg?t=1796582401" alt="Zdjęcie licznika">
     </div>
     <div class="chartcard">
       <h3>Zmiana stanu licznika – ostatnie 24h (m³)</h3>
@@ -232,8 +243,8 @@ function gasChart(id, labels, data, color, zero, unit) {
                 y: { beginAtZero: zero, ticks: { color: tick, callback: v => Number(v.toFixed(3)) + unit }, grid: { color: grid } } } }
   });
 }
-gasChart('gasStateChart', ["19:34", "20:03", "20:33", "21:02", "21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27"], [309.677, 309.869, 309.869, 310.088, 310.088, 310.088, 310.088, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.823, 311.251, 311.625, 311.998, 312.397, 312.914, 313.29, 313.607, 313.607, 313.963, 313.963, 313.963, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 314.479, 314.934, 315.406, 316.138, 316.684, 317.13, 317.48], css('--level'), false, '');
-gasChart('gasDiffChart', ["20:03", "20:33", "21:02", "21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27"], [0.192, 0.0, 0.219, 0.0, 0.0, 0.0, 0.035, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.428, 0.374, 0.373, 0.399, 0.517, 0.376, 0.317, 0.0, 0.356, 0.0, 0.0, 0.021, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.495, 0.455, 0.472, 0.732, 0.546, 0.446, 0.35], css('--flow'), true, ' m³');
+gasChart('gasStateChart', ["20:03", "20:33", "21:02", "21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27", "19:40"], [309.869, 309.869, 310.088, 310.088, 310.088, 310.088, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.123, 310.823, 311.251, 311.625, 311.998, 312.397, 312.914, 313.29, 313.607, 313.607, 313.963, 313.963, 313.963, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 313.984, 314.479, 314.934, 315.406, 316.138, 316.684, 317.13, 317.48, 317.48], css('--level'), false, '');
+gasChart('gasDiffChart', ["20:33", "21:02", "21:32", "22:02", "22:32", "23:02", "23:32", "00:01", "00:31", "01:01", "01:31", "02:01", "02:31", "03:01", "03:31", "04:01", "04:31", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:29", "10:59", "11:07", "11:19", "11:29", "11:59", "12:29", "12:59", "13:29", "13:58", "14:28", "14:58", "15:28", "15:58", "16:28", "16:57", "17:27", "17:57", "18:27", "18:57", "19:27", "19:40"], [0.0, 0.219, 0.0, 0.0, 0.0, 0.035, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.428, 0.374, 0.373, 0.399, 0.517, 0.376, 0.317, 0.0, 0.356, 0.0, 0.0, 0.021, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.495, 0.455, 0.472, 0.732, 0.546, 0.446, 0.35, 0.0], css('--flow'), true, ' m³');
 
 // ---------- POMIESZCZENIA (pliki temperatures_<nazwa>.txt z repo velvethome.github.io) ----------
 // Linia pliku: <czas ISO>,<temperatura>,<wilgotność>. Dane pobiera przeglądarka, więc są zawsze aktualne.
@@ -530,86 +541,108 @@ fetch(DATA_BASE + DEHUM.file + '?ts=' + Date.now(), { cache: 'no-store' })
   .finally(() => { updateDehum(); redraw(); });
 
 // ---------- PRANIE ----------
-// pralka.txt: <czas>,<odpowiada 1/0>,<stan>,<faza>,<program>,<temp.>,<obroty>,<min do końca>,<błąd>,<zdalne 1/0>
-// stan: 1 gotowa, 2 pierze, 3 pauza, 4 wybór opóźnienia, 5 opóźniony start, 6 błąd, 7/8 koniec
-const WASHER = { file: 'pralka.txt', rows: [] };
+// pralka.txt:   <czas>,<odpowiada 1/0>,<stan>,<faza>,<program>,<temp.>,<obroty>,<min do końca>,<błąd>,<zdalne 1/0>
+// suszarka.txt: <czas>,<łączność 1/0>,<stan>,<faza>,<program>,<poziom suszenia>,<min do końca>,<błąd>,<zdalne 1/0>
+// stan (oba): 1 gotowa, 2 pracuje, 3 pauza, 4 wybór opóźnienia, 5 opóźniony start, 6 błąd, 7/8 koniec
+const LAUNDRY_RUNNING = [2, 3, 5], LAUNDRY_DONE = [7, 8];
 const WM_PHASES = { 0: 'stop', 1: 'pranie wstępne', 2: 'pranie', 3: 'płukanie', 4: 'ostatnie płukanie', 5: 'koniec',
                     6: 'suszenie', 7: 'błąd', 8: 'para', 9: 'wirowanie nocne', 10: 'wirowanie' };
-const WM_RUNNING = [2, 3, 5], WM_DONE = [7, 8];
-function parseWasher(text) {
+const TD_LEVELS = { 1: 'do prasowania', 2: 'do szafy', 3: 'bardzo suche' };
+const LAUNDRY = [
+  { id: 'wm', name: 'Pralka', file: 'pralka.txt', rows: [],
+    parse: p => ({ temp: +p[5] || 0, spin: +p[6] || 0, left: +p[7] || 0, err: +p[8] || 0, remote: p[9] === '1' }),
+    label: r => r.phase === 10 || r.phase === 9 ? 'Wiruje' : r.phase === 3 || r.phase === 4 ? 'Płucze' : 'Pierze',
+    doneLabel: 'Koniec prania',
+    phase: r => WM_PHASES[r.phase] || r.phase,
+    v2: r => r.temp ? r.temp + '°' : 'zimna',
+    v3: r => r.spin || '–',
+    what: r => 'program ' + r.program + (r.temp ? ', ' + r.temp + '°' : '') },
+  { id: 'td', name: 'Suszarka', file: 'suszarka.txt', rows: [],
+    parse: p => ({ level: +p[5] || 0, left: +p[6] || 0, err: +p[7] || 0, remote: p[8] === '1' }),
+    label: () => 'Suszy',
+    doneLabel: 'Koniec suszenia',
+    phase: r => 'faza ' + r.phase,
+    v2: r => TD_LEVELS[r.level] || (r.level ? 'poziom ' + r.level : '–'),
+    v3: r => r.program || '–',
+    what: r => 'program ' + r.program + (TD_LEVELS[r.level] ? ', ' + TD_LEVELS[r.level] : '') },
+];
+function parseLaundry(dev, text) {
   return text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
     const p = l.split(',');
-    return { t: Date.parse(p[0]), online: p[1] === '1', state: +p[2] || 0, phase: +p[3] || 0, program: +p[4] || 0,
-             temp: +p[5] || 0, spin: +p[6] || 0, left: +p[7] || 0, err: +p[8] || 0, remote: p[9] === '1' };
+    return Object.assign({ t: Date.parse(p[0]), online: p[1] === '1', state: +p[2] || 0, phase: +p[3] || 0, program: +p[4] || 0 },
+                         dev.parse(p));
   }).filter(r => !isNaN(r.t)).sort((a, b) => a.t - b.t);
 }
-// cykle prania: od pierwszego odczytu "pierze" do pierwszego "koniec" (albo do teraz, jeśli trwa)
-function washerCycles(rows) {
+// cykle: od pierwszego odczytu "pracuje" do "koniec" (albo przerwania; end == null – trwa)
+function laundryCycles(rows) {
   const cycles = []; let cur = null;
   rows.forEach(r => {
-    const running = r.online && r.state === 2;
-    if (running && !cur) cur = { start: r.t, end: null, program: r.program, temp: r.temp };
-    if (cur && r.online && WM_DONE.includes(r.state)) { cur.end = r.t; cycles.push(cur); cur = null; }
-    else if (cur && (!r.online || r.state === 1)) { cur.end = r.t; cur.aborted = true; cycles.push(cur); cur = null; }
+    if (r.online && r.state === 2 && !cur) cur = { start: r.t, end: null, row: r };
+    if (!cur) return;
+    if (r.online && LAUNDRY_DONE.includes(r.state)) { cur.end = r.t; cycles.push(cur); cur = null; }
+    else if (!r.online || r.state === 1) { cur.end = r.t; cur.aborted = true; cycles.push(cur); cur = null; }
   });
   if (cur) cycles.push(cur);
   return cycles;
 }
-function updateWasher() {
-  const $ = id => document.getElementById(id);
-  const last = WASHER.rows[WASHER.rows.length - 1];
-  // brak pliku albo pusty plik (np. pralka jeszcze nigdy nie odpowiedziała) – pokazujemy po prostu "Wyłączona"
-  if (!last) {
-    $('wmState').textContent = 'Wyłączona'; $('wmState').style.color = 'rgba(247,233,215,.6)';
-    $('wmInfo').textContent = ''; $('wmCycles').innerHTML = '<div class="empty">Brak prań w ostatnich 24 h</div>';
+function updateLaundryCard(dev) {
+  const $ = id => document.getElementById(dev.id + id);
+  const last = dev.rows[dev.rows.length - 1];
+  const grey = 'rgba(247,233,215,.6)';
+  // brak pliku albo pusty plik (urządzenie jeszcze nie odpowiadało) – pokazujemy po prostu "Wyłączona"
+  if (!last || !last.online) {
+    $('State').textContent = 'Wyłączona'; $('State').style.color = grey;
+    ['Left', 'V2', 'V3'].forEach(k => $(k).textContent = '–'); $('LeftK').textContent = 'do końca';
+    $('Info').textContent = last ? 'od ' + hhmm(last.t) : ''; $('Alert').hidden = true;
     return;
   }
   let label, color = 'var(--good)';
-  if (!last.online) { label = 'Wyłączona'; color = 'rgba(247,233,215,.6)'; }
-  else if (last.state === 2) label = last.phase === 10 || last.phase === 9 ? 'Wiruje' : last.phase === 3 || last.phase === 4 ? 'Płucze' : 'Pierze';
+  if (last.state === 2) label = dev.label(last);
   else if (last.state === 3) { label = 'Pauza'; color = 'var(--gold)'; }
   else if (last.state === 4 || last.state === 5) { label = 'Opóźniony start'; color = 'var(--gold)'; }
   else if (last.state === 6) { label = 'Błąd'; color = 'var(--err)'; }
-  else if (WM_DONE.includes(last.state)) label = 'Koniec prania';
+  else if (LAUNDRY_DONE.includes(last.state)) label = dev.doneLabel;
   else { label = 'Gotowa'; color = 'rgba(247,233,215,.75)'; }
-  $('wmState').textContent = label; $('wmState').style.color = color;
-  const running = last.online && WM_RUNNING.includes(last.state);
-  // w trakcie prania odczyt jest zapisywany co 5 min – starszy niż 15 min oznacza brak danych
-  const stale = running ? Date.now() - last.t > 15 * 60000 : false;
+  $('State').textContent = label; $('State').style.color = color;
+  const running = LAUNDRY_RUNNING.includes(last.state);
+  // w trakcie pracy odczyt jest zapisywany co 5 min – starszy niż 15 min oznacza brak danych
+  const stale = running && Date.now() - last.t > 15 * 60000;
   if (running) {
     const leftNow = Math.max(0, Math.round(last.left - (Date.now() - last.t) / 60000));
-    $('wmLeft').textContent = leftNow >= 60 ? Math.floor(leftNow / 60) + ' h ' + (leftNow % 60) + ' min' : leftNow + ' min';
-    $('wmLeftK').textContent = 'do końca (ok. ' + hhmm(last.t + last.left * 60000) + ')';
+    $('Left').textContent = leftNow >= 60 ? Math.floor(leftNow / 60) + ' h ' + (leftNow % 60) + ' min' : leftNow + ' min';
+    $('LeftK').textContent = 'do końca (ok. ' + hhmm(last.t + last.left * 60000) + ')';
   } else {
-    $('wmLeft').textContent = !last.online ? '–' : WM_DONE.includes(last.state) ? '✓' : last.left + ' min';
-    $('wmLeftK').textContent = !last.online ? 'do końca' : WM_DONE.includes(last.state) ? 'gotowe' : 'czas programu';
+    const done = LAUNDRY_DONE.includes(last.state);
+    $('Left').textContent = done ? '✓' : last.left + ' min';
+    $('LeftK').textContent = done ? 'gotowe' : 'czas programu';
   }
-  $('wmTemp').textContent = last.online ? (last.temp ? last.temp + '°' : 'zimna') : '–';
-  $('wmSpin').textContent = last.online ? (last.spin ? last.spin : '–') : '–';
+  $('V2').textContent = dev.v2(last); $('V3').textContent = dev.v3(last);
   const info = [];
-  if (last.online) {
-    if (running) info.push('faza: ' + (WM_PHASES[last.phase] || last.phase));
-    info.push('program ' + last.program);
-    if (last.remote) info.push('zdalne sterowanie');
-  }
-  info.push((last.online ? 'odczyt ' : 'od ') + hhmm(last.t) + (stale ? ' · nieaktualne' : ''));
-  $('wmInfo').textContent = info.join(' · ');
-  $('wmInfo').classList.toggle('stale', stale);
-  const alerts = [];
-  if (last.online && (last.err || last.state === 6)) alerts.push('Błąd pralki' + (last.err ? ' (kod ' + last.err + ')' : ''));
-  $('wmAlert').hidden = !alerts.length; $('wmAlert').textContent = alerts.join(' · ');
-  const from = Date.now() - 24 * 3600000;
-  const cycles = washerCycles(WASHER.rows).filter(c => (c.end || Date.now()) >= from).reverse();
-  $('wmCycles').innerHTML = cycles.length ? cycles.map(c => {
-    const what = c.end ? (c.aborted ? 'przerwane' : Math.round((c.end - c.start) / 60000) + ' min') : 'trwa';
-    return `<div><b>${hhmm(c.start)}–${c.end ? hhmm(c.end) : '…'}</b><span>program ${c.program}${c.temp ? ', ' + c.temp + '°' : ''} · ${what}</span></div>`;
-  }).join('') : '<div class="empty">Brak prań w ostatnich 24 h</div>';
+  if (running) info.push(dev.phase(last));
+  if (dev.id === 'wm') info.push('program ' + last.program);
+  if (last.remote) info.push('zdalne sterowanie');
+  info.push('odczyt ' + hhmm(last.t) + (stale ? ' · nieaktualne' : ''));
+  $('Info').textContent = info.join(' · ');
+  $('Info').classList.toggle('stale', stale);
+  const err = last.err || last.state === 6;
+  $('Alert').hidden = !err;
+  $('Alert').textContent = err ? 'Błąd: ' + dev.name.toLowerCase() + (last.err ? ' (kod ' + last.err + ')' : '') : '';
 }
-fetch(DATA_BASE + WASHER.file + '?ts=' + Date.now(), { cache: 'no-store' })
+function updateLaundry() {
+  LAUNDRY.forEach(updateLaundryCard);
+  const from = Date.now() - 24 * 3600000;
+  const cycles = LAUNDRY.flatMap(dev => laundryCycles(dev.rows).map(c => Object.assign(c, { dev })))
+    .filter(c => (c.end || Date.now()) >= from).sort((a, b) => b.start - a.start);
+  document.getElementById('laundryCycles').innerHTML = cycles.length ? cycles.map(c => {
+    const what = c.end ? (c.aborted ? 'przerwane' : Math.round((c.end - c.start) / 60000) + ' min') : 'trwa';
+    return `<div><b>${c.dev.name} ${hhmm(c.start)}–${c.end ? hhmm(c.end) : '…'}</b><span>${c.dev.what(c.row)} · ${what}</span></div>`;
+  }).join('') : '<div class="empty">Brak prań i suszeń w ostatnich 24 h</div>';
+}
+Promise.all(LAUNDRY.map(dev => fetch(DATA_BASE + dev.file + '?ts=' + Date.now(), { cache: 'no-store' })
   .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
-  .then(txt => { WASHER.rows = parseWasher(txt); })
-  .catch(() => { WASHER.error = true; })
-  .finally(updateWasher);
+  .then(txt => { dev.rows = parseLaundry(dev, txt); })
+  .catch(() => {})))
+  .finally(updateLaundry);
 
 // ---------- ZAKŁADKI ----------
 const VIEWS = ['temperatura', 'wilgotnosc', 'pranie', 'gaz'];
