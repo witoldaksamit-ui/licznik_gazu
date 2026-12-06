@@ -558,7 +558,12 @@ function washerCycles(rows) {
 function updateWasher() {
   const $ = id => document.getElementById(id);
   const last = WASHER.rows[WASHER.rows.length - 1];
-  if (!last) { $('wmState').textContent = WASHER.error ? 'błąd pobierania' : 'brak danych'; $('wmCycles').innerHTML = '<div class="empty">Brak danych</div>'; return; }
+  // brak pliku albo pusty plik (np. pralka jeszcze nigdy nie odpowiedziała) – pokazujemy po prostu "Wyłączona"
+  if (!last) {
+    $('wmState').textContent = 'Wyłączona'; $('wmState').style.color = 'rgba(247,233,215,.6)';
+    $('wmInfo').textContent = ''; $('wmCycles').innerHTML = '<div class="empty">Brak prań w ostatnich 24 h</div>';
+    return;
+  }
   let label, color = 'var(--good)';
   if (!last.online) { label = 'Wyłączona'; color = 'rgba(247,233,215,.6)'; }
   else if (last.state === 2) label = last.phase === 10 || last.phase === 9 ? 'Wiruje' : last.phase === 3 || last.phase === 4 ? 'Płucze' : 'Pierze';
