@@ -677,7 +677,22 @@ function updateLaundryCard(dev) {
   const running = LAUNDRY_RUNNING.includes(last.state);
   // w trakcie pracy odczyt jest zapisywany co 5 min – starszy niż 15 min oznacza brak danych
   const stale = running && Date.now() - last.t > 15 * 60000;
-  if (running) {
+  // suszarka z czujnikiem wilgotności: pod koniec licznik staje na 1–3 min, a suszarka dosusza,
+  // aż pranie będzie suche – wtedy zamiast odliczania pokazujemy, ile trwa ponad prognozę
+  let overtimeFrom = null;
+  if (dev.id === 'td' && running && last.left <= 3 && ![3, 13, 16].includes(last.phase)) {
+    for (let i = dev.rows.length - 1; i >= 0; i--) {
+      const r = dev.rows[i];
+      if (!(r.online && LAUNDRY_RUNNING.includes(r.state)) || r.left > 3) break;
+      overtimeFrom = r.t;
+    }
+  }
+  if (overtimeFrom !== null) {
+    const over = Math.max(0, Math.round((Date.now() - overtimeFrom) / 60000));
+    $('Left').textContent = 'dosusza'; $('Left').style.fontSize = '19px'; $('Left').style.paddingTop = '6px';
+    $('LeftK').textContent = 'czujnik wilgotności · +' + (over >= 60 ? Math.floor(over / 60) + ' h ' + (over % 60) : over) + ' min';
+  } else if (running) {
+    $('Left').style.fontSize = ''; $('Left').style.paddingTop = '';
     const leftNow = Math.max(0, Math.round(last.left - (Date.now() - last.t) / 60000));
     $('Left').textContent = leftNow >= 60 ? Math.floor(leftNow / 60) + ' h ' + (leftNow % 60) + ' min' : leftNow + ' min';
     $('LeftK').textContent = 'do końca (ok. ' + hhmm(last.t + last.left * 60000) + ')';
