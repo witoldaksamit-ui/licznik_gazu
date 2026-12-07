@@ -582,8 +582,7 @@ function updateTrv(v) {
   const $ = id => document.getElementById(id + '_' + v.room), last = v.rows[v.rows.length - 1];
   if (!last) { const rl = v.roomObj.rows[v.roomObj.rows.length - 1]; $('trvRoom').textContent = rl ? rl.temp.toFixed(1) + '°' : '–';
     $('trvState').textContent = 'brak danych'; $('trvState').style.color = 'rgba(247,233,215,.6)'; return; }
-  const state = !last.on ? ['Wyłączona', 'rgba(247,233,215,.6)'] : last.heating ? ['Grzeje', 'var(--level)']
-              : ['Nie grzeje', 'rgba(247,233,215,.75)'];
+  const state = last.on ? ['Włączona', 'var(--good)'] : ['Wyłączona', 'rgba(247,233,215,.6)'];
   $('trvState').textContent = state[0]; $('trvState').style.color = state[1];
   $('trvTemp').textContent = last.temp.toFixed(1) + '°';
   $('trvSet').textContent = last.on ? last.set.toFixed(1) + '°' : '–';
