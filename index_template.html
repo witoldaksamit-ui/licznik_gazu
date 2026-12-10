@@ -621,7 +621,9 @@ const LAUNDRY = [
     v3: r => r.spin || '–',
     what: r => 'program ' + r.program + (r.temp ? ', ' + r.temp + '°' : '') },
   { id: 'td', name: 'Suszarka', event: 'Suszenie', file: 'suszarka.txt', rows: [],
-    parse: p => ({ level: +p[5] || 0, left: +p[6] || 0, err: +p[7] || 0, remote: p[8] === '1' }),
+    // p[9] moc z gniazdka (W), p[10] licznik energii gniazdka (Wh) – puste, gdy brak pomiaru
+    parse: p => ({ level: +p[5] || 0, left: +p[6] || 0, err: +p[7] || 0, remote: p[8] === '1',
+                   power: p[9] ? +p[9] : null, energy: p[10] ? +p[10] : null }),
     label: r => r.phase === 3 || r.phase === 13 || r.phase === 16 ? 'Schładza' : 'Suszy',
     doneLabel: 'Koniec suszenia',
     phase: r => 'faza: ' + (TD_PHASES[r.phase] || r.phase),
@@ -639,15 +641,23 @@ function parseLaundry(dev, text) {
 // cykle: od pierwszego odczytu "pracuje" do "koniec". Krótkie zniknięcia z sieci / przerwy
 // (do 15 min) nie przerywają cyklu; dłuższa przerwa kończy go na ostatnim odczycie "pracuje".
 const CYCLE_GAP_MS = 15 * 60000;
+// zużycie energii w cyklu = różnica licznika gniazdka (Wh) między pierwszym a ostatnim odczytem cyklu
+function noteEnergy(c, r) {
+  if (r.energy == null) return;
+  if (c.e0 == null) c.e0 = r.energy;
+  c.e1 = r.energy;
+}
+function fmtKwh(wh) { return (wh / 1000).toFixed(2).replace('.', ',') + ' kWh'; }
 function laundryCycles(rows) {
   const cycles = []; let cur = null;
   rows.forEach(r => {
     const working = r.online && LAUNDRY_RUNNING.includes(r.state);
     if (cur && !cur.done && !working && r.t - cur.lastRun > CYCLE_GAP_MS) { cur.end = cur.lastRun; cycles.push(cur); cur = null; }
     if (working) {
-      if (!cur && r.state === 2) cur = { start: r.t, end: null, lastRun: r.t };
+      if (!cur && r.state === 2) cur = { start: r.t, end: null, lastRun: r.t, e0: null, e1: null };
       if (cur) cur.lastRun = r.t;
-    } else if (cur && r.online && LAUNDRY_DONE.includes(r.state)) { cur.end = r.t; cycles.push(cur); cur = null; }
+    } else if (cur && r.online && LAUNDRY_DONE.includes(r.state)) { cur.end = r.t; noteEnergy(cur, r); cycles.push(cur); cur = null; }
+    if (cur) noteEnergy(cur, r);
   });
   if (cur) { if (Date.now() - cur.lastRun > CYCLE_GAP_MS) cur.end = cur.lastRun; cycles.push(cur); }
   return cycles;
@@ -703,6 +713,11 @@ function updateLaundryCard(dev) {
   if (running && dev.id === 'wm') info.push(dev.phase(last));   // suszarka ma fazę w kafelku
   if (dev.id === 'wm') info.push('program ' + last.program);
   if (last.remote) info.push('zdalne sterowanie');
+  if (dev.id === 'td' && running) {   // moc i zużycie bieżącego suszenia (z gniazdka)
+    if (last.power != null) info.push('moc ' + (last.power >= 1000 ? (last.power / 1000).toFixed(2).replace('.', ',') + ' kW' : Math.round(last.power) + ' W'));
+    const cur = laundryCycles(dev.rows).filter(c => !c.end).pop();
+    if (cur && cur.e0 != null && cur.e1 > cur.e0) info.push('zużyto ' + fmtKwh(cur.e1 - cur.e0));
+  }
   info.push('odczyt ' + hhmm(last.t) + (stale ? ' · nieaktualne' : ''));
   $('Info').textContent = info.join(' · ');
   $('Info').classList.toggle('stale', stale);
@@ -716,7 +731,8 @@ function updateLaundry() {
   const cycles = LAUNDRY.flatMap(dev => laundryCycles(dev.rows).map(c => Object.assign(c, { dev })))
     .filter(c => (c.end || Date.now()) >= from).sort((a, b) => b.start - a.start);
   document.getElementById('laundryCycles').innerHTML = cycles.length ? cycles.map(c =>
-    `<div><b>${c.dev.event}</b><span>${hhmm(c.start)} – ${c.end ? hhmm(c.end) : 'trwa'}</span></div>`
+    `<div><b>${c.dev.event}</b><span>${hhmm(c.start)} – ${c.end ? hhmm(c.end) : 'trwa'}` +
+    (c.e0 != null && c.e1 > c.e0 ? ' · ' + fmtKwh(c.e1 - c.e0) : '') + `</span></div>`
   ).join('') : '<div class="empty">Brak prań i suszeń w ostatnich 24 h</div>';
 }
 Promise.all(LAUNDRY.map(dev => fetch(DATA_BASE + dev.file + '?ts=' + Date.now(), { cache: 'no-store' })
