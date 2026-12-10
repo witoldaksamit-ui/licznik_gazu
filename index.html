@@ -214,13 +214,13 @@ img.meter { max-width:100%; height:auto; border-radius:12px; display:block; marg
 
   <section class="view" id="v-gaz">
     <h2>Licznik gazu</h2>
-    <div class="tiles"><div class="tile wide"><div class="lbl">Bieżący odczyt</div><div class="val">346.790 m³</div><div class="when">2026-12-10 18:01:46</div></div></div>
-    <div class="sub">Ostatnia aktualizacja: 2026-12-10 18:01:46</div>
+    <div class="tiles"><div class="tile wide"><div class="lbl">Bieżący odczyt</div><div class="val">346.790 m³</div><div class="when">2026-12-10 18:18:12</div></div></div>
+    <div class="sub">Ostatnia aktualizacja: 2026-12-10 18:18:12</div>
     <div class="ok">✓ Ostatni odczyt się udał.</div>
     <div class="usage"><span class="sub">Zużycie gazu w ostatnich 24 h</span><b>4.074 m³</b></div>
     <div class="photo">
       <h3>Aktualne zdjęcie z gazomierza</h3>
-      <img class="meter" src="img_tmp/alg.jpg?t=1796922109" alt="Zdjęcie licznika">
+      <img class="meter" src="img_tmp/alg.jpg?t=1796923095" alt="Zdjęcie licznika">
     </div>
     <div class="chartcard">
       <h3>Zmiana stanu licznika – ostatnie 24h (m³)</h3>
@@ -252,8 +252,8 @@ function gasChart(id, labels, data, color, zero, unit) {
                 y: { beginAtZero: zero, ticks: { color: tick, callback: v => Number(v.toFixed(3)) + unit }, grid: { color: grid } } } }
   });
 }
-gasChart('gasStateChart', ["18:07", "18:37", "19:07", "19:37", "20:07", "20:37", "21:07", "21:36", "22:06", "22:36", "23:06", "23:36", "00:06", "00:37", "01:06", "01:36", "02:06", "02:36", "03:05", "03:35", "04:05", "04:35", "05:05", "05:35", "06:05", "06:35", "07:05", "07:34", "08:04", "08:34", "09:04", "09:34", "10:04", "10:33", "11:03", "11:33", "12:03", "12:33", "13:03", "13:33", "14:03", "14:32", "15:02", "15:32", "16:02", "16:32", "17:02", "17:31", "18:01"], [342.716, 342.716, 342.718, 342.718, 342.718, 342.732, 342.732, 342.732, 342.732, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.829, 342.829, 342.831, 342.831, 342.831, 342.831, 342.831, 342.831, 342.831, 342.831, 342.851, 342.851, 343.525, 343.945, 344.263, 344.411, 344.875, 345.255, 345.607, 345.783, 345.975, 346.357, 346.652, 346.79], css('--level'), false, '');
-gasChart('gasDiffChart', ["18:37", "19:07", "19:37", "20:07", "20:37", "21:07", "21:36", "22:06", "22:36", "23:06", "23:36", "00:06", "00:37", "01:06", "01:36", "02:06", "02:36", "03:05", "03:35", "04:05", "04:35", "05:05", "05:35", "06:05", "06:35", "07:05", "07:34", "08:04", "08:34", "09:04", "09:34", "10:04", "10:33", "11:03", "11:33", "12:03", "12:33", "13:03", "13:33", "14:03", "14:32", "15:02", "15:32", "16:02", "16:32", "17:02", "17:31", "18:01"], [0.0, 0.002, 0.0, 0.0, 0.014, 0.0, 0.0, 0.0, 0.033, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.064, 0.0, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.0, 0.674, 0.42, 0.318, 0.148, 0.464, 0.38, 0.352, 0.176, 0.192, 0.382, 0.295, 0.138], css('--flow'), true, ' m³');
+gasChart('gasStateChart', ["18:37", "19:07", "19:37", "20:07", "20:37", "21:07", "21:36", "22:06", "22:36", "23:06", "23:36", "00:06", "00:37", "01:06", "01:36", "02:06", "02:36", "03:05", "03:35", "04:05", "04:35", "05:05", "05:35", "06:05", "06:35", "07:05", "07:34", "08:04", "08:34", "09:04", "09:34", "10:04", "10:33", "11:03", "11:33", "12:03", "12:33", "13:03", "13:33", "14:03", "14:32", "15:02", "15:32", "16:02", "16:32", "17:02", "17:31", "18:01", "18:18"], [342.716, 342.718, 342.718, 342.718, 342.732, 342.732, 342.732, 342.732, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.765, 342.829, 342.829, 342.831, 342.831, 342.831, 342.831, 342.831, 342.831, 342.831, 342.831, 342.851, 342.851, 343.525, 343.945, 344.263, 344.411, 344.875, 345.255, 345.607, 345.783, 345.975, 346.357, 346.652, 346.79, 346.79], css('--level'), false, '');
+gasChart('gasDiffChart', ["19:07", "19:37", "20:07", "20:37", "21:07", "21:36", "22:06", "22:36", "23:06", "23:36", "00:06", "00:37", "01:06", "01:36", "02:06", "02:36", "03:05", "03:35", "04:05", "04:35", "05:05", "05:35", "06:05", "06:35", "07:05", "07:34", "08:04", "08:34", "09:04", "09:34", "10:04", "10:33", "11:03", "11:33", "12:03", "12:33", "13:03", "13:33", "14:03", "14:32", "15:02", "15:32", "16:02", "16:32", "17:02", "17:31", "18:01", "18:18"], [0.002, 0.0, 0.0, 0.014, 0.0, 0.0, 0.0, 0.033, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.064, 0.0, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.0, 0.674, 0.42, 0.318, 0.148, 0.464, 0.38, 0.352, 0.176, 0.192, 0.382, 0.295, 0.138, 0.0], css('--flow'), true, ' m³');
 
 // ---------- POMIESZCZENIA (pliki temperatures_<nazwa>.txt z repo velvethome.github.io) ----------
 // Linia pliku: <czas ISO>,<temperatura>,<wilgotność>. Dane pobiera przeglądarka, więc są zawsze aktualne.
@@ -621,7 +621,9 @@ const LAUNDRY = [
     v3: r => r.spin || '–',
     what: r => 'program ' + r.program + (r.temp ? ', ' + r.temp + '°' : '') },
   { id: 'td', name: 'Suszarka', event: 'Suszenie', file: 'suszarka.txt', rows: [],
-    parse: p => ({ level: +p[5] || 0, left: +p[6] || 0, err: +p[7] || 0, remote: p[8] === '1' }),
+    // p[9] moc z gniazdka (W), p[10] licznik energii gniazdka (Wh) – puste, gdy brak pomiaru
+    parse: p => ({ level: +p[5] || 0, left: +p[6] || 0, err: +p[7] || 0, remote: p[8] === '1',
+                   power: p[9] ? +p[9] : null, energy: p[10] ? +p[10] : null }),
     label: r => r.phase === 3 || r.phase === 13 || r.phase === 16 ? 'Schładza' : 'Suszy',
     doneLabel: 'Koniec suszenia',
     phase: r => 'faza: ' + (TD_PHASES[r.phase] || r.phase),
@@ -639,15 +641,23 @@ function parseLaundry(dev, text) {
 // cykle: od pierwszego odczytu "pracuje" do "koniec". Krótkie zniknięcia z sieci / przerwy
 // (do 15 min) nie przerywają cyklu; dłuższa przerwa kończy go na ostatnim odczycie "pracuje".
 const CYCLE_GAP_MS = 15 * 60000;
+// zużycie energii w cyklu = różnica licznika gniazdka (Wh) między pierwszym a ostatnim odczytem cyklu
+function noteEnergy(c, r) {
+  if (r.energy == null) return;
+  if (c.e0 == null) c.e0 = r.energy;
+  c.e1 = r.energy;
+}
+function fmtKwh(wh) { return (wh / 1000).toFixed(2).replace('.', ',') + ' kWh'; }
 function laundryCycles(rows) {
   const cycles = []; let cur = null;
   rows.forEach(r => {
     const working = r.online && LAUNDRY_RUNNING.includes(r.state);
     if (cur && !cur.done && !working && r.t - cur.lastRun > CYCLE_GAP_MS) { cur.end = cur.lastRun; cycles.push(cur); cur = null; }
     if (working) {
-      if (!cur && r.state === 2) cur = { start: r.t, end: null, lastRun: r.t };
+      if (!cur && r.state === 2) cur = { start: r.t, end: null, lastRun: r.t, e0: null, e1: null };
       if (cur) cur.lastRun = r.t;
-    } else if (cur && r.online && LAUNDRY_DONE.includes(r.state)) { cur.end = r.t; cycles.push(cur); cur = null; }
+    } else if (cur && r.online && LAUNDRY_DONE.includes(r.state)) { cur.end = r.t; noteEnergy(cur, r); cycles.push(cur); cur = null; }
+    if (cur) noteEnergy(cur, r);
   });
   if (cur) { if (Date.now() - cur.lastRun > CYCLE_GAP_MS) cur.end = cur.lastRun; cycles.push(cur); }
   return cycles;
@@ -703,6 +713,11 @@ function updateLaundryCard(dev) {
   if (running && dev.id === 'wm') info.push(dev.phase(last));   // suszarka ma fazę w kafelku
   if (dev.id === 'wm') info.push('program ' + last.program);
   if (last.remote) info.push('zdalne sterowanie');
+  if (dev.id === 'td' && running) {   // moc i zużycie bieżącego suszenia (z gniazdka)
+    if (last.power != null) info.push('moc ' + (last.power >= 1000 ? (last.power / 1000).toFixed(2).replace('.', ',') + ' kW' : Math.round(last.power) + ' W'));
+    const cur = laundryCycles(dev.rows).filter(c => !c.end).pop();
+    if (cur && cur.e0 != null && cur.e1 > cur.e0) info.push('zużyto ' + fmtKwh(cur.e1 - cur.e0));
+  }
   info.push('odczyt ' + hhmm(last.t) + (stale ? ' · nieaktualne' : ''));
   $('Info').textContent = info.join(' · ');
   $('Info').classList.toggle('stale', stale);
@@ -716,7 +731,8 @@ function updateLaundry() {
   const cycles = LAUNDRY.flatMap(dev => laundryCycles(dev.rows).map(c => Object.assign(c, { dev })))
     .filter(c => (c.end || Date.now()) >= from).sort((a, b) => b.start - a.start);
   document.getElementById('laundryCycles').innerHTML = cycles.length ? cycles.map(c =>
-    `<div><b>${c.dev.event}</b><span>${hhmm(c.start)} – ${c.end ? hhmm(c.end) : 'trwa'}</span></div>`
+    `<div><b>${c.dev.event}</b><span>${hhmm(c.start)} – ${c.end ? hhmm(c.end) : 'trwa'}` +
+    (c.e0 != null && c.e1 > c.e0 ? ' · ' + fmtKwh(c.e1 - c.e0) : '') + `</span></div>`
   ).join('') : '<div class="empty">Brak prań i suszeń w ostatnich 24 h</div>';
 }
 Promise.all(LAUNDRY.map(dev => fetch(DATA_BASE + dev.file + '?ts=' + Date.now(), { cache: 'no-store' })
