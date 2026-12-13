@@ -576,7 +576,9 @@ function redrawTrv(from) {
 function updateTrv(v) {
   const $ = id => document.getElementById(id + '_' + v.room), last = v.rows[v.rows.length - 1];
   if (!last) { $('trvState').textContent = 'brak danych'; $('trvState').style.color = 'rgba(247,233,215,.6)'; return; }
-  const state = last.on ? ['Włączona', 'var(--good)'] : ['Wyłączona', 'rgba(247,233,215,.6)'];
+  // "Włączona" = grzanie na maksimum (nastawa 30 °C, tryb ręczny) – tak ustawia ją przycisk Włącz w aplikacji
+  const state = !last.on ? ['Wyłączona', 'rgba(247,233,215,.6)'] : last.schedule ? ['Harmonogram', 'var(--gold)']
+              : last.set >= 29.95 ? ['Włączona', 'var(--good)'] : ['Nastawa ' + last.set.toFixed(1) + '°', 'rgba(247,233,215,.75)'];
   $('trvState').textContent = state[0]; $('trvState').style.color = state[1];
   const stale = Date.now() - last.t > STALE_MS;
   $('trvInfo').textContent = [last.schedule ? 'harmonogram' : 'ręcznie', last.batLow ? 'bateria słaba' : 'bateria OK',
